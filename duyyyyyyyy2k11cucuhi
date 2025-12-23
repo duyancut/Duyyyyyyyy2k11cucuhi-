@@ -1,0 +1,234 @@
+pcall(function()
+    game.Players.LocalPlayer.PlayerGui.duyyyyyyyy2k11cucuhihub:Destroy()
+end)
+
+local plr = game.Players.LocalPlayer
+local TweenService = game:GetService("TweenService")
+
+local gui = Instance.new("ScreenGui", plr.PlayerGui)
+gui.Name = "duyyyyyyyy2k11cucuhihub"
+gui.ResetOnSpawn = false
+
+-- sounds
+local clickS = Instance.new("Sound", gui)
+clickS.SoundId = "rbxassetid://12221967"
+local openS = Instance.new("Sound", gui)
+openS.SoundId = "rbxassetid://9118823101"
+
+---------------- KEY ----------------
+local key = Instance.new("Frame", gui)
+key.Size = UDim2.new(0,260,0,150)
+key.Position = UDim2.new(.5,-130,.5,-75)
+key.BackgroundColor3 = Color3.fromRGB(40,40,40)
+key.Active, key.Draggable = true, true
+local ks = Instance.new("UIStroke", key)
+
+local kt = Instance.new("TextLabel", key)
+kt.Size = UDim2.new(1,0,0,35)
+kt.BackgroundTransparency = 1
+kt.Text = "duyyyyyyyy2k11cucuhi"
+kt.TextColor3 = Color3.new(1,1,1)
+kt.TextScaled = true
+
+local box = Instance.new("TextBox", key)
+box.Size = UDim2.new(1,-20,0,35)
+box.Position = UDim2.new(0,10,0,45)
+box.PlaceholderText = "Enter Key"
+box.BackgroundColor3 = Color3.fromRGB(60,60,60)
+box.TextColor3 = Color3.new(1,1,1)
+box.ClearTextOnFocus = false
+box.TextScaled = true
+
+local cf = Instance.new("TextButton", key)
+cf.Size = UDim2.new(1,-20,0,35)
+cf.Position = UDim2.new(0,10,0,95)
+cf.Text = "Confirm"
+cf.BackgroundColor3 = Color3.fromRGB(80,80,80)
+cf.TextScaled = true
+
+---------------- MAIN ----------------
+local main = Instance.new("Frame", gui)
+main.Size = UDim2.new(0,360,0,260)
+main.Position = UDim2.new(.5,-180,.5,-130)
+main.BackgroundColor3 = Color3.fromRGB(30,30,30)
+main.Visible = false
+main.Active, main.Draggable = true, true
+local ms = Instance.new("UIStroke", main)
+
+local title = Instance.new("TextLabel", main)
+title.Size = UDim2.new(1,0,0,35)
+title.BackgroundTransparency = 1
+title.Text = "duyyyyyyyy2k11cucuhi"
+title.TextColor3 = Color3.new(1,1,1)
+title.TextScaled = true
+
+---------------- TAB BAR ----------------
+local tabBar = Instance.new("Frame", main)
+tabBar.Size = UDim2.new(1,0,0,35)
+tabBar.Position = UDim2.new(0,0,0,35)
+tabBar.BackgroundTransparency = 1
+
+local function tabBtn(txt,x)
+    local b = Instance.new("TextButton", tabBar)
+    b.Size = UDim2.new(0,170,0,30)
+    b.Position = UDim2.new(0,x,0,2)
+    b.Text = txt
+    b.TextScaled = true
+    b.TextColor3 = Color3.new(1,1,1)
+    b.BackgroundColor3 = Color3.fromRGB(45,45,45)
+    local s = Instance.new("UIStroke", b)
+    s.Thickness = 1.5
+    return b, s
+end
+
+local evadeBtn, evadeStroke = tabBtn("Evade",10)
+local bloxBtn,  bloxStroke  = tabBtn("Blox Fruit",180)
+
+---------------- CONTENT ----------------
+local evadeTab = Instance.new("Frame", main)
+evadeTab.Size = UDim2.new(1,0,1,-70)
+evadeTab.Position = UDim2.new(0,0,0,70)
+evadeTab.BackgroundTransparency = 1
+
+local bloxTab = evadeTab:Clone()
+bloxTab.Parent = main
+bloxTab.Position = UDim2.new(1,0,0,70)
+bloxTab.Visible = false
+
+---------------- BUTTON MAKER ----------------
+local function makeBtn(parent,txt,y,cb)
+    local b = Instance.new("TextButton", parent)
+    b.Size = UDim2.new(1,-20,0,35)
+    b.Position = UDim2.new(0,10,0,y)
+    b.Text = txt
+    b.TextScaled = true
+    b.BackgroundColor3 = Color3.fromRGB(70,70,70)
+    local s = Instance.new("UIStroke", b)
+    b.MouseButton1Click:Connect(function()
+        clickS:Play()
+        cb()
+    end)
+    return s
+end
+
+local strokes = {}
+
+-- Evade
+table.insert(strokes, makeBtn(evadeTab,"Auto Jump",10,function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/catwljzy/catwljz/refs/heads/main/aotojump.txt"))()
+end))
+
+table.insert(strokes, makeBtn(evadeTab,"WhakizashiX",55,function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/sccv8/WhakizashiX/refs/heads/main/old%20whakizashi.txt"))()
+end))
+
+table.insert(strokes, makeBtn(evadeTab,"Draconic Hub X",100,function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/Nyxarth910/Draconic-Hub-X/refs/heads/main/files/Evade/Overhaul.lua"))()
+end))
+
+-- Blox Fruit
+table.insert(strokes, makeBtn(bloxTab,"QuantumOnyx",10,function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/flazhy/QuantumOnyx/refs/heads/main/QuantumOnyx.lua"))()
+end))
+
+table.insert(strokes, makeBtn(main,"Delete UI",220,function()
+    gui:Destroy()
+end))
+
+---------------- TAB HIGHLIGHT ----------------
+local function setActiveTab(tab)
+    if tab == "Evade" then
+        evadeBtn.BackgroundColor3 = Color3.fromRGB(80,80,80)
+        bloxBtn.BackgroundColor3  = Color3.fromRGB(45,45,45)
+        evadeStroke.Thickness = 3
+        bloxStroke.Thickness  = 1.5
+    else
+        bloxBtn.BackgroundColor3  = Color3.fromRGB(80,80,80)
+        evadeBtn.BackgroundColor3 = Color3.fromRGB(45,45,45)
+        bloxStroke.Thickness  = 3
+        evadeStroke.Thickness = 1.5
+    end
+end
+
+setActiveTab("Evade")
+
+---------------- TAB ANIMATION ----------------
+local function switchTab(fromTab,toTab,dir)
+    toTab.Visible = true
+    toTab.Position = UDim2.new(dir,0,0,70)
+
+    TweenService:Create(fromTab,
+        TweenInfo.new(0.25,Enum.EasingStyle.Quad,Enum.EasingDirection.Out),
+        {Position = UDim2.new(-dir,0,0,70)}
+    ):Play()
+
+    TweenService:Create(toTab,
+        TweenInfo.new(0.25,Enum.EasingStyle.Quad,Enum.EasingDirection.Out),
+        {Position = UDim2.new(0,0,0,70)}
+    ):Play()
+
+    task.delay(0.25,function()
+        fromTab.Visible = false
+    end)
+end
+
+evadeBtn.MouseButton1Click:Connect(function()
+    if not evadeTab.Visible then
+        clickS:Play()
+        setActiveTab("Evade")
+        switchTab(bloxTab,evadeTab,-1)
+    end
+end)
+
+bloxBtn.MouseButton1Click:Connect(function()
+    if not bloxTab.Visible then
+        clickS:Play()
+        setActiveTab("Blox")
+        switchTab(evadeTab,bloxTab,1)
+    end
+end)
+
+---------------- TOGGLE ----------------
+local tg = Instance.new("TextButton", gui)
+tg.Size = UDim2.new(0,50,0,50)
+tg.Position = UDim2.new(0,15,.5,-25)
+tg.Text = "?"
+tg.TextSize = 40
+tg.BackgroundColor3 = Color3.fromRGB(20,20,20)
+tg.TextColor3 = Color3.new(1,1,1)
+tg.Visible = false
+tg.Active, tg.Draggable = true, true
+local tgs = Instance.new("UIStroke", tg)
+
+tg.MouseButton1Click:Connect(function()
+    openS:Play()
+    main.Visible = not main.Visible
+end)
+
+---------------- RAINBOW ----------------
+task.spawn(function()
+    local h = 0
+    while true do
+        h = (h + 1) % 360
+        local c = Color3.fromHSV(h/360,1,1)
+        ks.Color = c
+        ms.Color = c
+        tgs.Color = c
+        for _,v in ipairs(strokes) do v.Color = c end
+        task.wait(0.05)
+    end
+end)
+
+---------------- KEY ----------------
+cf.MouseButton1Click:Connect(function()
+    clickS:Play()
+    if box.Text == "duydepzai" then
+        openS:Play()
+        key.Visible = false
+        main.Visible = true
+        tg.Visible = true
+    else
+        box.Text = ""
+        box.PlaceholderText = "Wrong Key"
+    end
+end)
